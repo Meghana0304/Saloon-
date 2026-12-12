@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD2MOS Tirupati Unisex Family Saloon | Modern Indian Luxury Salon &amp; Bridal Studio</title>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js r128 for Real-Time 3D WebGL Mandala & Temple Gold Stage -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FBF6EE',
+                        sandalLight: '#F2E7D5',
+                        sandal: '#E6D6BC',
+                        maroon: '#2A0812',
+                        espresso: '#140409',
+                        espressoSoft: '#4A2B23',
+                        gold: '#D4AF37',
+                        goldDark: '#A87826',
+                        goldLight: '#F3D878',
+                        sindoor: '#C84B31',
+                        jade: '#1B6B5C'
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 3s infinite linear',
+                        'float-slow': 'floatSlow 4.5s ease-in-out infinite',
+                        'marquee': 'marquee 30s linear infinite',
+                        'spin-slow': 'spin 36s linear infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-7px)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FBF6EE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+
+        /* Scroll Progress Line */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #C84B31, #D4AF37, #F3D878, #1B6B5C);
+            width: 0%;
+            z-index: 60;
+            will-change: width;
+        }
+
+        /* Subtle Indian Jali Lattice Geometric Pattern Overlay */
+        .jali-pattern-light {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.75' stroke-opacity='0.14'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='60' cy='0' r='8'/%3E%3Ccircle cx='0' cy='60' r='8'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .jali-pattern-dark {
+            background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.8' stroke-opacity='0.16'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z'/%3E%3Cpath d='M36 12L60 36L36 60L12 36Z'/%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Modern Indian Temple Arch (Mehrab) Frame */
+        .temple-arch-frame {
+            border-radius: 9999px 9999px 24px 24px;
+        }
+
+        /* True 3D Depth Scroll-Triggered Reveal Animations */
+        .reveal-3d {
+            opacity: 0;
+            transform: perspective(1200px) rotateX(11deg) translateY(38px) translateZ(-30px) scale(0.965);
+            transform-origin: center top;
+            transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-3d.active {
+            opacity: 1;
+            transform: perspective(1200px) rotateX(0deg) translateY(0) translateZ(0) scale(1);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Velocity-Reactive & Parallax Smooth Scroll Layers */
+        .scroll-parallax-img {
+            will-change: transform;
+            transition: transform 0.08s linear;
+        }
+        .velocity-skew-target {
+            will-change: transform;
+        }
+        #scrubbed-marquee-track {
+            will-change: transform;
+            display: flex;
+            width: max-content;
+        }
+
+        /* True CSS 3D Perspective Tilt Card System */
+        .tilt-3d-wrapper {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .tilt-3d-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            will-change: transform;
+        }
+        .tilt-3d-card.resetting {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+        /* Pop-out 3D inner layers */
+        .tilt-pop-sm {
+            transform: translateZ(18px);
+        }
+        .tilt-pop-md {
+            transform: translateZ(32px);
+        }
+        .tilt-pop-lg {
+            transform: translateZ(48px);
+        }
+        /* Warm Marigold & Temple Gold Specular Glare Overlay */
+        .tilt-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 244, 214, 0.36) 0%, rgba(212, 175, 55, 0.16) 40%, transparent 72%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 20;
+            mix-blend-mode: screen;
+        }
+        .tilt-3d-card:hover .tilt-glare {
+            opacity: 1;
+        }
+
+        /* Shimmering Antique Temple Gold Button */
+        .btn-gold-shimmer {
+            background: linear-gradient(110deg, #C79236 18%, #F3D878 50%, #C79236 82%);
+            background-size: 200% 100%;
+            animation: shimmer 3.2s infinite linear;
+        }
+
+        /* Glassmorphism Sticky Header in Silk Ivory */
+        .glass-header {
+            background: rgba(251, 246, 238, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+        }
+
+        /* Smooth Image Hover Zoom */
+        .zoom-wrap {
+            overflow: hidden;
+        }
+        .zoom-wrap img {
+            transition: transform 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+        .group:hover .zoom-wrap img {
+            transform: scale(1.08);
+        }
+
+        /* Three.js Full-Hero WebGL Canvas */
+        #hero-3d-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Decorative Indian Lotus Divider */
+        .lotus-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        .lotus-divider::before,
+        .lotus-divider::after {
+            content: '';
+            height: 1px;
+            width: 3.5rem;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        /* Masonry Lookbook Grid */
+        .masonry-cols {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-cols { column-count: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry-cols { column-count: 3; }
+        }
+        .masonry-card {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-ivory jali-pattern-light text-maroon font-sans antialiased selection:bg-sindoor selection:text-white overflow-x-hidden">
+
+    <!-- Scroll Progress Line -->
+    <div id="scroll-progress"></div>
+
+    <!-- 1. STICKY MODERN INDIAN GLASSMORPHISM NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo with Temple Gold Lotus Emblem -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-12 h-12 rounded-full border-2 border-gold bg-maroon flex items-center justify-center shadow-md group-hover:bg-espresso transition-colors duration-300">
+                        <span class="absolute -top-1 w-2 h-2 rounded-full bg-sindoor"></span>
+                        <span class="font-display text-xl font-bold text-goldLight tracking-wider">J2</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display text-xl sm:text-2xl font-bold tracking-wider text-maroon block leading-none">JD2MOS</span>
+                            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-sindoor/10 border border-sindoor/30 text-sindoor text-[9px] font-bold uppercase tracking-widest">Tirupati</span>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-goldDark font-bold block mt-1">Unisex Family Saloon &amp; Bridal Studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#services" class="text-sm font-semibold text-espressoSoft hover:text-sindoor transition-colors">Services &amp; Ayurveda</a>
+                    <a href="#experience" class="text-sm font-semibold text-espressoSoft hover:text-sindoor transition-colors">Indian Heritage</a>
+                    <a href="#lookbook" class="text-sm font-semibold text-espressoSoft hover:text-sindoor transition-colors">Bridal &amp; Style Gallery</a>
+                    <a href="#bridal-grooming" class="text-sm font-semibold text-espressoSoft hover:text-sindoor transition-colors">Muhurtham Combos</a>
+                    <a href="#location" class="text-sm font-semibold text-espressoSoft hover:text-sindoor transition-colors">Korlagunta Location</a>
+                </nav>
+
+                <!-- Action CTA + Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal()" class="btn-gold-shimmer text-maroon font-bold text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3 rounded-full shadow-md hover:shadow-lg border border-goldDark/30 transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
+                        Book Slot
+                    </button>
+                    <button id="mobile-menu-toggle" class="lg:hidden p-2.5 rounded-xl text-maroon hover:bg-sandal focus:outline-none" aria-label="Open Navigation Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-ivory border-b border-gold/30 px-6 py-5 space-y-4 shadow-2xl">
+            <a href="#services" onclick="toggleMobileDrawer(false)" class="block text-base font-semibold text-maroon hover:text-sindoor">Services &amp; Ayurveda Rituals</a>
+            <a href="#experience" onclick="toggleMobileDrawer(false)" class="block text-base font-semibold text-maroon hover:text-sindoor">Modern Indian Sanctuary</a>
+            <a href="#lookbook" onclick="toggleMobileDrawer(false)" class="block text-base font-semibold text-maroon hover:text-sindoor">Bridal &amp; Family Lookbook</a>
+            <a href="#bridal-grooming" onclick="toggleMobileDrawer(false)" class="block text-base font-semibold text-maroon hover:text-sindoor">Muhurtham &amp; Pellikuthuru Packages</a>
+            <a href="#location" onclick="toggleMobileDrawer(false)" class="block text-base font-semibold text-maroon hover:text-sindoor">Location (Opp. Pillar No 49)</a>
+        </div>
+    </header>
+
+    <!-- 2. INTERACTIVE THREE.JS 3D MODERN INDIAN HERO SECTION -->
+    <section id="hero-section" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-maroon jali-pattern-dark">
+        <!-- Ambient Warm Indian Salon Backdrop Image with Smooth Scroll Parallax -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img 
+                id="hero-parallax-bg"
+                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=85" 
+                alt="JD2MOS Tirupati Modern Indian Luxury Salon"
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/2A0812/D4AF37?text=JD2MOS+Tirupati+Modern+Indian+Salon';"
+                class="scroll-parallax-img w-full h-full object-cover object-center opacity-28 scale-110"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-maroon/95 via-espresso/85 to-maroon/65"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-ivory via-transparent to-maroon/45"></div>
+        </div>
+
+        <!-- Live Three.js 3D WebGL Canvas (Floating Temple-Gold Mandala Rings, Sandalwood & Pearl Orbs, Marigold Dust) -->
+        <canvas id="hero-3d-canvas"></canvas>
+
+        <!-- Hero Content + 3D Temple Arch Showcase Card -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Editorial Column -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-espresso/90 backdrop-blur-md border border-gold/60 text-goldLight text-xs font-semibold tracking-wider mb-6 reveal-3d shadow-lg">
+                        <span class="w-2 h-2 rounded-full bg-sindoor animate-ping"></span>
+                        Opp. Pillar No 49, By Pass Road, Korlagunta, Tirupati
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-[66px] font-bold text-ivory leading-[1.06] tracking-tight mb-6 reveal-3d reveal-delay-1">
+                        Modern Indian <span class="italic text-goldLight">Royal Grooming</span> &amp; Bridal Sanctuary
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-ivory/90 font-light leading-relaxed mb-9 max-w-2xl reveal-3d reveal-delay-2">
+                        Experience timeless Indian hospitality blended with contemporary styling at <strong class="font-semibold text-goldLight">JD2MOS TIRUPATI UNISEX FAMILY SALOON</strong> — specializing in Kesar-Chandan Ayurveda facials, South Indian Muhurtham bridal makeovers, precision haircuts, and complete family care.
+                    </p>
+
+                    <!-- Dual CTAs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 reveal-3d reveal-delay-3">
+                        <button onclick="openBookingModal()" class="btn-gold-shimmer text-maroon font-bold px-8 py-4 rounded-full text-center shadow-xl hover:shadow-gold/30 border border-goldLight/50 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer">
+                            Book Your Appointment
+                        </button>
+                        <a href="#services" class="px-8 py-4 rounded-full border border-gold/50 bg-espresso/60 backdrop-blur-md text-ivory font-semibold text-center hover:bg-gold hover:text-maroon transition-all duration-300">
+                            Explore Indian Rituals &amp; Menu
+                        </a>
+                    </div>
+
+                    <!-- Key Studio Highlights -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-gold/25 max-w-xl reveal-3d reveal-delay-3">
+                        <div>
+                            <p class="font-display text-xl sm:text-2xl text-goldLight font-bold">4.9 <i class="fa-solid fa-star text-xs text-gold"></i></p>
+                            <p class="text-xs text-ivory/80 mt-1">Tirupati Family Rating</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-xl sm:text-2xl text-ivory font-bold">Ayurveda</p>
+                            <p class="text-xs text-ivory/80 mt-1">&amp; Modern Couture</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-xl sm:text-2xl text-goldLight font-bold">Pillar 49</p>
+                            <p class="text-xs text-ivory/80 mt-1">Korlagunta By Pass Rd</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: 3D Temple Arch (Mehrab) Showcase Card -->
+                <div class="lg:col-span-5 reveal-3d reveal-delay-2">
+                    <div class="tilt-3d-wrapper">
+                        <div class="tilt-3d-card temple-arch-frame bg-gradient-to-b from-espresso/95 to-maroon/95 backdrop-blur-xl border-2 border-gold/65 p-6 sm:p-8 pt-10 shadow-2xl text-ivory">
+                            <div class="tilt-glare"></div>
+                            <div class="tilt-pop-md">
+                                <div class="text-center mb-4">
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sindoor/25 border border-sindoor/60 text-goldLight text-[10px] uppercase tracking-[0.22em] font-bold">
+                                        <i class="fa-solid fa-spa text-gold"></i> Temple Town Signature
+                                    </span>
+                                </div>
+
+                                <div class="zoom-wrap temple-arch-frame aspect-[4/3] mb-5 border-2 border-gold/50 shadow-xl">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=85" 
+                                        alt="South Indian Bridal & Family Salon Tirupati"
+                                        onerror="this.onerror=null;this.src='https://placehold.co/900x675/2A1511/D4A349?text=JD2MOS+Tirupati+Bridal+%26+Family+Salon';"
+                                        class="w-full h-full object-cover"
+                                    >
+                                </div>
+
+                                <div class="text-center">
+                                    <h3 class="font-display text-xl sm:text-2xl text-goldLight font-bold tracking-wide mb-1">JD2MOS Unisex &amp; Bridal</h3>
+                                    <p class="text-xs text-ivory/80 leading-relaxed mb-5 px-2">
+                                        D NO 20-1-113/A, BY PASS ROAD, opp. PILLAR NO 49, Korlagunta, Tirupati, AP 517501
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-4 border-t border-gold/25">
+                                    <div>
+                                        <span class="text-[10px] uppercase tracking-widest text-gold font-bold block">Rituals &amp; Cuts From</span>
+                                        <span class="font-serif text-2xl font-bold text-ivory">₹299 <span class="text-xs font-sans font-normal text-ivory/70">onwards</span></span>
+                                    </div>
+                                    <button onclick="openBookingModal('Family Wedding Guest Styling Combo (₹2,499)')" class="px-5 py-2.5 rounded-full bg-sindoor text-ivory text-xs font-bold hover:bg-gold hover:text-maroon transition-colors shadow-md cursor-pointer">
+                                        Reserve VIP Slot
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRUBBED & VELOCITY-REACTIVE MODERN INDIAN MARQUEE STRIP -->
+    <div class="bg-espresso text-goldLight py-3.5 border-y-2 border-gold/45 overflow-hidden select-none">
+        <div id="scrubbed-marquee-track" class="whitespace-nowrap text-xs uppercase tracking-[0.26em] font-semibold">
+            <span class="mx-6">JD2MOS Tirupati Unisex Family Saloon</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">Kesar &amp; Chandan Bridal Glow Facials</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">South Indian Muhurtham &amp; Pellikuthuru Studio</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">Royal Groom Beard Couture &amp; Abhyanga Spa</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">Opp. Pillar No 49, Korlagunta, Tirupati</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">JD2MOS Tirupati Unisex Family Saloon</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">Kesar &amp; Chandan Bridal Glow Facials</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">South Indian Muhurtham &amp; Pellikuthuru Studio</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">Royal Groom Beard Couture &amp; Abhyanga Spa</span> <span class="text-sindoor">&#10042;</span>
+            <span class="mx-6">Opp. Pillar No 49, Korlagunta, Tirupati</span> <span class="text-sindoor">&#10042;</span>
+        </div>
+    </div>
+
+    <!-- 3. MODERN INDIAN HERITAGE & 3D PERSPECTIVE TILT PILLARS -->
+    <section id="experience" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 reveal-3d">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-sindoor font-bold">
+                    <i class="fa-solid fa-dharmachakra text-goldDark"></i> Modern Indian Craftsmanship
+                </div>
+                <h2 class="font-serif text-4xl sm:text-5xl text-maroon font-bold mt-2">Rooted in Tradition, Styled for Today</h2>
+            </div>
+            <p class="text-espressoSoft text-sm sm:text-base max-w-md mt-4 lg:mt-0 leading-relaxed">
+                Designed for Tirupati’s modern families — uniting saffron-sandalwood botanical care, bridal artistry, and contemporary unisex grooming.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <!-- Pillar 1 -->
+            <div class="tilt-3d-wrapper reveal-3d">
+                <div class="tilt-3d-card group bg-white/95 rounded-3xl p-4 border border-gold/35 shadow-sm hover:shadow-2xl h-full">
+                    <div class="tilt-glare"></div>
+                    <div class="tilt-pop-sm">
+                        <div class="zoom-wrap temple-arch-frame aspect-[4/5] mb-5 bg-sandal border border-gold/30">
+                            <img 
+                                src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80" 
+                                alt="South Indian Muhurtham Bridal Artistry"
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x875/E6D6BC/1E0F0C?text=Muhurtham+Bridal';"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <span class="text-[11px] uppercase tracking-widest text-sindoor font-bold">01 &bull; Muhurtham Couture</span>
+                        <h3 class="font-serif text-2xl text-maroon font-bold mt-1 mb-2">Bridal &amp; Pellikuthuru</h3>
+                        <p class="text-xs sm:text-sm text-espressoSoft leading-relaxed">
+                            Sweat-proof HD &amp; Airbrush bridal makeup, traditional jasmine &amp; poola jadai hairstyling, and silk saree draping.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="tilt-3d-wrapper reveal-3d reveal-delay-1 lg:translate-y-6">
+                <div class="tilt-3d-card group bg-white/95 rounded-3xl p-4 border border-gold/35 shadow-sm hover:shadow-2xl h-full">
+                    <div class="tilt-glare"></div>
+                    <div class="tilt-pop-sm">
+                        <div class="zoom-wrap temple-arch-frame aspect-[4/5] mb-5 bg-sandal border border-gold/30">
+                            <img 
+                                src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80" 
+                                alt="Kesar Chandan Ayurveda Skin Rituals"
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x875/E6D6BC/1E0F0C?text=Ayurveda+Rituals';"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <span class="text-[11px] uppercase tracking-widest text-jade font-bold">02 &bull; Botanical Ayurveda</span>
+                        <h3 class="font-serif text-2xl text-maroon font-bold mt-1 mb-2">Kesar, Haldi &amp; Chandan</h3>
+                        <p class="text-xs sm:text-sm text-espressoSoft leading-relaxed">
+                            Kashmiri saffron, Mysore sandalwood, and turmeric ubtan skin rituals crafted for radiant Indian complexions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="tilt-3d-wrapper reveal-3d reveal-delay-2">
+                <div class="tilt-3d-card group bg-white/95 rounded-3xl p-4 border border-gold/35 shadow-sm hover:shadow-2xl h-full">
+                    <div class="tilt-glare"></div>
+                    <div class="tilt-pop-sm">
+                        <div class="zoom-wrap temple-arch-frame aspect-[4/5] mb-5 bg-sandal border border-gold/30">
+                            <img 
+                                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" 
+                                alt="Royal Groom Beard & Hair Couture"
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x875/E6D6BC/1E0F0C?text=Royal+Grooming';"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <span class="text-[11px] uppercase tracking-widest text-goldDark font-bold">03 &bull; Royal Grooming</span>
+                        <h3 class="font-serif text-2xl text-maroon font-bold mt-1 mb-2">Men’s Hair &amp; Beard Art</h3>
+                        <p class="text-xs sm:text-sm text-espressoSoft leading-relaxed">
+                            Executive tapers, royal beard sculpting, sandalwood hot-towel rituals, and relaxing head abhyanga spa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="tilt-3d-wrapper reveal-3d reveal-delay-3 lg:translate-y-6">
+                <div class="tilt-3d-card group bg-white/95 rounded-3xl p-4 border border-gold/35 shadow-sm hover:shadow-2xl h-full">
+                    <div class="tilt-glare"></div>
+                    <div class="tilt-pop-sm">
+                        <div class="zoom-wrap temple-arch-frame aspect-[4/5] mb-5 bg-sandal border border-gold/30">
+                            <img 
+                                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80" 
+                                alt="Unisex Family & Kids Lounge Tirupati"
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x875/E6D6BC/1E0F0C?text=Family+Lounge';"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <span class="text-[11px] uppercase tracking-widest text-sindoor font-bold">04 &bull; Family Sanctuary</span>
+                        <h3 class="font-serif text-2xl text-maroon font-bold mt-1 mb-2">Three-Generation Care</h3>
+                        <p class="text-xs sm:text-sm text-espressoSoft leading-relaxed">
+                            Warm, hygienic family suites on Korlagunta By Pass Road welcoming parents, elders, and little ones together.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE FILTERABLE MODERN INDIAN SERVICE MENU (INR PRICING) -->
+    <section id="services" class="py-20 lg:py-28 bg-sandalLight/85 border-y-2 border-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal-3d">
+                <div class="lotus-divider text-xs uppercase tracking-[0.25em] text-sindoor font-bold mb-2">
+                    <span>Curated INR Menu</span>
+                </div>
+                <h2 class="font-serif text-4xl sm:text-5xl text-maroon font-bold mt-2 mb-4">Modern Indian Salon &amp; Ayurveda Rituals</h2>
+                <p class="text-espressoSoft text-sm sm:text-base">
+                    Select a category to explore our unisex hair couture, saffron-sandalwood facials, bridal makeovers, and family combos.
+                </p>
+            </div>
+
+            <!-- Interactive Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 reveal-3d" id="category-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 bg-maroon text-goldLight border border-gold shadow-md cursor-pointer">
+                    All Rituals
+                </button>
+                <button data-filter="men" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-espressoSoft border border-gold/35 hover:border-sindoor cursor-pointer">
+                    Men’s Grooming
+                </button>
+                <button data-filter="women" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-espressoSoft border border-gold/35 hover:border-sindoor cursor-pointer">
+                    Women’s Hair &amp; Beauty
+                </button>
+                <button data-filter="skin" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-espressoSoft border border-gold/35 hover:border-sindoor cursor-pointer">
+                    Skin &amp; Ayurveda Facials
+                </button>
+                <button data-filter="bridal" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-espressoSoft border border-gold/35 hover:border-sindoor cursor-pointer">
+                    Bridal &amp; Muhurtham
+                </button>
+                <button data-filter="family" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-espressoSoft border border-gold/35 hover:border-sindoor cursor-pointer">
+                    Kids &amp; Family
+                </button>
+            </div>
+
+            <!-- 3D Tilt Service Cards Container -->
+            <div id="service-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dynamically rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 3D TILT MODERN INDIAN LOOKBOOK & BRIDAL GALLERY -->
+    <section id="lookbook" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 reveal-3d">
+            <div>
+                <span class="text-xs uppercase tracking-[0.25em] text-sindoor font-bold">Tirupati Style Lookbook</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-maroon font-bold mt-2">Bridal, Festive &amp; Family Makeovers</h2>
+            </div>
+            <p class="text-espressoSoft text-sm sm:text-base max-w-md mt-4 md:mt-0">
+                Explore authentic Indian wedding hairstyles, luminous Kesar-Chandan skin finishes, silk hair transformations, and royal groom styling.
+            </p>
+        </div>
+
+        <div class="masonry-cols">
+            <!-- Lookbook 1: South Indian Bridal -->
+            <div class="masonry-card velocity-skew-target tilt-3d-wrapper reveal-3d">
+                <div class="tilt-3d-card group relative rounded-3xl overflow-hidden border border-gold/35 shadow-md bg-sandal">
+                    <div class="tilt-glare"></div>
+                    <div class="zoom-wrap">
+                        <img 
+                            src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" 
+                            alt="South Indian Muhurtham Bridal Makeup & Floral Jadai"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x1050/E6D6BC/1E0F0C?text=Muhurtham+Bride';"
+                            class="w-full h-auto object-cover block"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon/95 via-maroon/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <div class="tilt-pop-md">
+                            <span class="text-goldLight text-xs uppercase tracking-widest font-bold">Muhurtham Bridal Studio</span>
+                            <h3 class="font-serif text-2xl text-ivory mt-1">Tirupati Temple Wedding Bride</h3>
+                            <p class="text-ivory/80 text-xs mt-1">Waterproof HD airbrush glow, jasmine poola jadai &amp; Kanjeevaram draping</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lookbook 2: Royal Groom -->
+            <div class="masonry-card velocity-skew-target tilt-3d-wrapper reveal-3d reveal-delay-1">
+                <div class="tilt-3d-card group relative rounded-3xl overflow-hidden border border-gold/35 shadow-md bg-sandal">
+                    <div class="tilt-glare"></div>
+                    <div class="zoom-wrap">
+                        <img 
+                            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80" 
+                            alt="Royal Groom Beard Sculpt & Executive Cut"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x700/E6D6BC/1E0F0C?text=Royal+Groom+Couture';"
+                            class="w-full h-auto object-cover block"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon/95 via-maroon/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <div class="tilt-pop-md">
+                            <span class="text-goldLight text-xs uppercase tracking-widest font-bold">Men’s Royal Grooming</span>
+                            <h3 class="font-serif text-2xl text-ivory mt-1">Groom Beard &amp; Taper Couture</h3>
+                            <p class="text-ivory/80 text-xs mt-1">Razor-sharp beard line-up with warm sandalwood towel compress</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lookbook 3: Silk Balayage & Gloss -->
+            <div class="masonry-card velocity-skew-target tilt-3d-wrapper reveal-3d reveal-delay-2">
+                <div class="tilt-3d-card group relative rounded-3xl overflow-hidden border border-gold/35 shadow-md bg-sandal">
+                    <div class="tilt-glare"></div>
+                    <div class="zoom-wrap">
+                        <img 
+                            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" 
+                            alt="Warm Cinnamon & Caramel Balayage"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x1000/E6D6BC/1E0F0C?text=Cinnamon+Balayage';"
+                            class="w-full h-auto object-cover block"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon/95 via-maroon/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <div class="tilt-pop-md">
+                            <span class="text-goldLight text-xs uppercase tracking-widest font-bold">Women’s Hair Couture</span>
+                            <h3 class="font-serif text-2xl text-ivory mt-1">Warm Cinnamon &amp; Honey Balayage</h3>
+                            <p class="text-ivory/80 text-xs mt-1">Ammonia-free dimensional color crafted for Indian hair tones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lookbook 4: Bridal Nail & Mehendi Hands -->
+            <div class="masonry-card velocity-skew-target tilt-3d-wrapper reveal-3d">
+                <div class="tilt-3d-card group relative rounded-3xl overflow-hidden border border-gold/35 shadow-md bg-sandal">
+                    <div class="tilt-glare"></div>
+                    <div class="zoom-wrap">
+                        <img 
+                            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" 
+                            alt="Bridal Gold & Rose Gel Nail Art"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x720/E6D6BC/1E0F0C?text=Bridal+Nail+Art';"
+                            class="w-full h-auto object-cover block"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon/95 via-maroon/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <div class="tilt-pop-md">
+                            <span class="text-goldLight text-xs uppercase tracking-widest font-bold">Hand &amp; Nail Atelier</span>
+                            <h3 class="font-serif text-2xl text-ivory mt-1">Temple-Gold &amp; Nude Gel Nails</h3>
+                            <p class="text-ivory/80 text-xs mt-1">Chip-resistant bridal gel extensions &amp; rosewater paraffin spa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lookbook 5: Ayurveda Abhyanga -->
+            <div class="masonry-card velocity-skew-target tilt-3d-wrapper reveal-3d reveal-delay-1">
+                <div class="tilt-3d-card group relative rounded-3xl overflow-hidden border border-gold/35 shadow-md bg-sandal">
+                    <div class="tilt-glare"></div>
+                    <div class="zoom-wrap">
+                        <img 
+                            src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" 
+                            alt="Ayurveda Shiro-Abhyanga & Kesar Facial"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x920/E6D6BC/1E0F0C?text=Ayurveda+Spa';"
+                            class="w-full h-auto object-cover block"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon/95 via-maroon/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <div class="tilt-pop-md">
+                            <span class="text-goldLight text-xs uppercase tracking-widest font-bold">Ayurveda Sanctuary</span>
+                            <h3 class="font-serif text-2xl text-ivory mt-1">Kesar-Chandan &amp; Shiro-Abhyanga</h3>
+                            <p class="text-ivory/80 text-xs mt-1">Warm herbal Brahmi-Bhringraj oil therapy &amp; saffron glow pack</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lookbook 6: Silk Keratin -->
+            <div class="masonry-card velocity-skew-target tilt-3d-wrapper reveal-3d reveal-delay-2">
+                <div class="tilt-3d-card group relative rounded-3xl overflow-hidden border border-gold/35 shadow-md bg-sandal">
+                    <div class="tilt-glare"></div>
+                    <div class="zoom-wrap">
+                        <img 
+                            src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" 
+                            alt="Silk Keratin & Smoothening"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x760/E6D6BC/1E0F0C?text=Silk+Keratin';"
+                            class="w-full h-auto object-cover block"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon/95 via-maroon/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <div class="tilt-pop-md">
+                            <span class="text-goldLight text-xs uppercase tracking-widest font-bold">Hair Spa &amp; Therapy</span>
+                            <h3 class="font-serif text-2xl text-ivory mt-1">Silk Keratin &amp; Hibiscus Gloss</h3>
+                            <p class="text-ivory/80 text-xs mt-1">Humidity-proof frizz control &amp; mirror-finish blowout</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 3D MUHURTHAM BRIDAL, PELLIKUTHURU & FAMILY PACKAGES BANNER -->
+    <section id="bridal-grooming" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="relative rounded-3xl overflow-hidden bg-maroon jali-pattern-dark text-ivory border-2 border-gold/70 shadow-2xl reveal-3d">
+            <img 
+                id="bridal-parallax-bg"
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80" 
+                alt="JD2MOS Tirupati Muhurtham Bridal & Family Studio"
+                onerror="this.onerror=null;this.src='https://placehold.co/1600x900/2A0812/D4AF37?text=JD2MOS+Tirupati+Muhurtham+Packages';"
+                class="scroll-parallax-img absolute inset-0 w-full h-full object-cover opacity-22 scale-110"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-maroon via-espresso/95 to-maroon/80"></div>
+
+            <div class="relative z-10 p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sindoor/30 border border-gold text-goldLight text-xs uppercase tracking-widest font-bold mb-5">
+                        <i class="fa-solid fa-crown text-gold"></i> Tirupati Wedding &amp; Festive Privileges
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight mb-5">
+                        Muhurtham Bridal, Pellikuthuru &amp; <span class="italic text-goldLight">Family Wedding</span> Packages
+                    </h2>
+                    <p class="text-ivory/85 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl">
+                        Celebrating a wedding, engagement, or family ceremony in Tirupati? Enjoy private bridal suites, saree draping specialists, and complete family grooming packages right opposite Pillar No. 49, Korlagunta.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                        <div class="tilt-3d-wrapper">
+                            <div class="tilt-3d-card p-5 rounded-2xl bg-espresso/85 border border-gold/45 backdrop-blur-sm h-full">
+                                <div class="tilt-glare"></div>
+                                <div class="tilt-pop-sm">
+                                    <span class="text-[10px] uppercase tracking-widest text-goldLight font-bold">Family Celebration</span>
+                                    <h4 class="font-serif text-xl text-ivory font-bold mt-1">Family Wedding Combo</h4>
+                                    <p class="font-display text-2xl text-gold font-bold my-2">₹2,499</p>
+                                    <p class="text-xs text-ivory/80 leading-relaxed">2 Adult Haircuts + 1 Kid’s Cut + Haldi-Ubtan Detan &amp; Silk Blowout for family guests.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tilt-3d-wrapper">
+                            <div class="tilt-3d-card p-5 rounded-2xl bg-espresso/85 border border-gold/45 backdrop-blur-sm h-full">
+                                <div class="tilt-glare"></div>
+                                <div class="tilt-pop-sm">
+                                    <span class="text-[10px] uppercase tracking-widest text-goldLight font-bold">Pellikoduku Special</span>
+                                    <h4 class="font-serif text-xl text-ivory font-bold mt-1">Groom Muhurtham Ritual</h4>
+                                    <p class="font-display text-2xl text-gold font-bold my-2">₹5,999</p>
+                                    <p class="text-xs text-ivory/80 leading-relaxed">Designer Cut, Royal Beard Sculpt, Kesar-Chandan Glow Facial, Abhyanga Spa &amp; Event Styling.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tilt-3d-wrapper">
+                            <div class="tilt-3d-card p-5 rounded-2xl bg-espresso/85 border border-sindoor/70 backdrop-blur-sm h-full">
+                                <div class="tilt-glare"></div>
+                                <div class="tilt-pop-sm">
+                                    <span class="text-[10px] uppercase tracking-widest text-goldLight font-bold">Pellikuthuru &amp; Bride</span>
+                                    <h4 class="font-serif text-xl text-ivory font-bold mt-1">South Indian Bridal HD</h4>
+                                    <p class="font-display text-2xl text-gold font-bold my-2">₹18,999</p>
+                                    <p class="text-xs text-ivory/80 leading-relaxed">HD Airbrush Bridal Makeup, Floral Poola Jadai Hairstyling, Silk Saree Draping &amp; Pre-Bridal Facial.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openBookingModal('South Indian Muhurtham Bridal Makeup & Saree Draping (₹18,999)')" class="btn-gold-shimmer text-maroon font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-gold/40 border border-goldLight/50 transition-all duration-300 cursor-pointer">
+                        Book Bridal / Family Consultation
+                    </button>
+                </div>
+
+                <!-- Right Side Temple Arch Landmark Card -->
+                <div class="lg:col-span-4 tilt-3d-wrapper">
+                    <div class="tilt-3d-card temple-arch-frame overflow-hidden border-2 border-gold/65 shadow-2xl bg-espresso/90 backdrop-blur-md p-7 pt-10 text-center">
+                        <div class="tilt-glare"></div>
+                        <div class="tilt-pop-md">
+                            <div class="w-16 h-16 rounded-full bg-sindoor/25 border border-gold text-goldLight flex items-center justify-center mx-auto text-2xl mb-4">
+                                <i class="fa-solid fa-gopuram"></i>
+                            </div>
+                            <h3 class="font-display text-xl text-goldLight font-bold mb-2">Heart of Tirupati</h3>
+                            <p class="text-xs text-ivory/85 leading-relaxed mb-5">
+                                Conveniently located on <strong class="text-goldLight">By Pass Road, Opposite Pillar No 49</strong> in Korlagunta, Tirupati — with dedicated parking for wedding &amp; family cars.
+                            </p>
+                            <a href="#location" class="inline-block text-xs uppercase tracking-widest text-gold font-bold border-b border-gold pb-1 hover:text-ivory hover:border-ivory transition-colors">
+                                View Map &amp; Directions &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. INSTANT APPOINTMENT BOOKING SECTION -->
+    <section id="booking" class="py-20 bg-sandalLight/75 border-t border-gold/30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-gold/35 overflow-hidden grid grid-cols-1 lg:grid-cols-12 reveal-3d">
+                <!-- Left Info Panel -->
+                <div class="lg:col-span-5 bg-maroon jali-pattern-dark text-ivory p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-bold">Priority Guest Hospitality</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold mt-3 mb-4 text-goldLight">Reserve Your Ritual at JD2MOS</h3>
+                        <p class="text-sm text-ivory/85 leading-relaxed mb-8">
+                            Schedule your appointment in 30 seconds for Men’s Royal Grooming, Women’s Hair Couture, Kesar-Chandan Ayurveda Facials, Kids’ Cuts, or Bridal Packages.
+                        </p>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-location-dot text-sindoor text-lg mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-ivory">JD2MOS Tirupati Unisex Family Saloon</p>
+                                    <p class="text-xs text-ivory/80 leading-relaxed mt-0.5">D NO 20-1-113/A, BY PASS ROAD, opp. PILLAR NO 49, Korlagunta, Tirupati, Andhra Pradesh 517501</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-regular fa-clock text-gold mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-ivory">Open All 7 Days (Mon – Sun)</p>
+                                    <p class="text-xs text-ivory/80">9:30 AM – 9:30 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-gold/25">
+                        <p class="text-xs text-ivory/75">Walk-ins Welcome &bull; Zero Wait for Reserved Slots</p>
+                        <p class="font-display text-lg text-goldLight font-bold mt-1">Opp. Pillar No 49, Korlagunta</p>
+                    </div>
+                </div>
+
+                <!-- Right Booking Form -->
+                <div class="lg:col-span-7 p-8 sm:p-10 bg-ivory/40">
+                    <form id="inline-booking-form" class="space-y-5" onsubmit="submitAppointment(event, 'inline')">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1.5">Guest Name *</label>
+                                <input type="text" id="inline-name" required placeholder="e.g., Srinivas / Padmaja" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1.5">Mobile Number *</label>
+                                <input type="tel" id="inline-phone" required placeholder="+91 98490 XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1.5">Select Ritual / Service *</label>
+                                <select id="inline-service" required class="w-full px-4 py-3 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor transition-colors">
+                                    <option value="Temple Town Executive Cut & Royal Beard Sculpt (₹499)">Temple Town Executive Cut &amp; Beard (₹499)</option>
+                                    <option value="Layer & Feather Cut with Silk Blowout (₹899)">Layer &amp; Feather Cut with Blowout (₹899)</option>
+                                    <option value="Junior Prince / Princess Gentle Haircut (₹299)">Junior Prince / Princess Haircut (₹299)</option>
+                                    <option value="Weekend Family Grooming Combo (₹2,499)">Weekend Family Grooming Combo (₹2,499)</option>
+                                    <option value="Kesar & Chandan Bridal Glow Facial (₹2,199)">Kesar &amp; Chandan Glow Facial (₹2,199)</option>
+                                    <option value="Silk Keratin & Smoothening Therapy (₹3,999)">Silk Keratin &amp; Smoothening (₹3,999)</option>
+                                    <option value="South Indian Muhurtham Bridal Makeup & Saree Draping (₹18,999)">Muhurtham Bridal Makeup &amp; Draping (₹18,999)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1.5">Specialist Preference</label>
+                                <select id="inline-stylist" class="w-full px-4 py-3 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor transition-colors">
+                                    <option value="Senior Unisex Stylist">Senior Unisex Stylist</option>
+                                    <option value="Royal Men’s Grooming Specialist">Royal Men’s Grooming Specialist</option>
+                                    <option value="South Indian Bridal & Saree Artist">South Indian Bridal &amp; Saree Artist</option>
+                                    <option value="Ayurveda Skin & Facial Expert">Ayurveda Skin &amp; Facial Expert</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1.5">Preferred Date *</label>
+                                <input type="date" id="inline-date" required class="w-full px-4 py-3 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1.5">Preferred Time *</label>
+                                <select id="inline-time" required class="w-full px-4 py-3 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor transition-colors">
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:30 AM">11:30 AM</option>
+                                    <option value="02:00 PM">02:00 PM</option>
+                                    <option value="04:30 PM" selected>04:30 PM</option>
+                                    <option value="06:30 PM">06:30 PM</option>
+                                    <option value="08:00 PM">08:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full btn-gold-shimmer text-maroon font-bold py-4 rounded-xl shadow-lg hover:shadow-xl border border-goldDark/30 transition-all duration-300 cursor-pointer">
+                            Confirm Appointment
+                        </button>
+                    </form>
+
+                    <!-- Instant Animated Confirmation Card -->
+                    <div id="inline-confirmation" class="hidden text-center py-6 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-jade/15 border border-jade text-jade flex items-center justify-center mx-auto text-3xl animate-bounce">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h4 class="font-serif text-3xl text-maroon font-bold">Namaskaram! Slot Reserved</h4>
+                        <div id="inline-summary" class="bg-white p-4 rounded-2xl border border-gold/40 text-xs sm:text-sm text-espressoSoft max-w-md mx-auto leading-relaxed"></div>
+                        <p class="text-xs text-espressoSoft">
+                            <i class="fa-solid fa-location-dot text-sindoor mr-1"></i> D NO 20-1-113/A, BY PASS ROAD, opp. PILLAR NO 49, Korlagunta, Tirupati 517501
+                        </p>
+                        <button onclick="resetInlineBooking()" class="px-6 py-2.5 rounded-full border border-sindoor text-sindoor text-xs font-bold hover:bg-sindoor hover:text-ivory transition-colors cursor-pointer">
+                            Book Another Service
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. EXACT TIRUPATI LOCATION, INTERACTIVE MAP & FOOTER -->
+    <footer id="location" class="bg-maroon jali-pattern-dark text-ivory/85 pt-20 pb-10 border-t-2 border-gold/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16 border-b border-gold/25 items-stretch">
+                <!-- Exact Address Card -->
+                <div class="lg:col-span-5 bg-espresso/90 border border-gold/45 rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-sindoor/25 border border-sindoor/60 text-goldLight text-[10px] uppercase tracking-widest font-bold mb-4">
+                            Visit Our Sanctuary
+                        </span>
+                        <h3 class="font-display text-2xl sm:text-3xl text-goldLight font-bold mb-3">JD2MOS Tirupati Unisex Family Saloon</h3>
+                        <p class="text-sm text-ivory/90 leading-relaxed mb-6">
+                            <i class="fa-solid fa-location-dot text-sindoor mr-2"></i>
+                            D NO 20-1-113/A, BY PASS ROAD, opp. PILLAR NO 49, Korlagunta, Tirupati, Andhra Pradesh 517501
+                        </p>
+
+                        <div class="space-y-3 text-xs sm:text-sm text-ivory/80 border-t border-gold/20 pt-5">
+                            <p><strong class="text-goldLight">Landmark:</strong> Directly Opposite Pillar No. 49, Korlagunta By Pass Road</p>
+                            <p><strong class="text-goldLight">Hours:</strong> Monday – Sunday, 9:30 AM to 9:30 PM</p>
+                            <p><strong class="text-goldLight">Parking:</strong> Dedicated Family &amp; Bridal Vehicle Parking Available</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="https://maps.google.com/?q=JD2MOS+Tirupati+Unisex+Family+Saloon+Korlagunta+Tirupati+517501" target="_blank" rel="noopener noreferrer" class="btn-gold-shimmer text-maroon font-bold text-xs px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all">
+                            <i class="fa-solid fa-diamond-turn-right mr-1.5"></i> Get Directions
+                        </a>
+                        <button onclick="openBookingModal()" class="px-6 py-3 rounded-full border border-gold/50 text-goldLight text-xs font-bold hover:bg-gold hover:text-maroon transition-colors cursor-pointer">
+                            Reserve Slot
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Google Map Embed -->
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden border-2 border-gold/45 shadow-xl min-h-[320px] bg-espresso">
+                    <iframe
+                        title="JD2MOS Tirupati Unisex Family Saloon Map"
+                        src="https://www.google.com/maps?q=Korlagunta+By+Pass+Road+Tirupati+517501&output=embed"
+                        class="w-full h-full min-h-[320px] border-0 opacity-95"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/70">
+                <p>&copy; 2026 <strong class="text-goldLight">JD2MOS Tirupati Unisex Family Saloon</strong>. All Rights Reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#services" class="hover:text-goldLight transition-colors">Services</a>
+                    <a href="#lookbook" class="hover:text-goldLight transition-colors">Lookbook</a>
+                    <a href="#bridal-grooming" class="hover:text-goldLight transition-colors">Muhurtham Bridal</a>
+                    <a href="#booking" class="hover:text-goldLight transition-colors">Book Slot</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 9. QUICK-BOOK APPOINTMENT MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/80 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-lg rounded-3xl bg-ivory border-2 border-gold/60 shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-maroon jali-pattern-dark text-ivory px-6 py-5 flex items-center justify-between border-b border-gold/40">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold block">JD2MOS Tirupati</span>
+                    <h3 class="font-serif text-2xl text-goldLight font-bold">Instant Slot Reservation</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-espresso/80 border border-gold/40 text-goldLight hover:bg-sindoor hover:text-ivory flex items-center justify-center transition-colors cursor-pointer" aria-label="Close Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8">
+                <form id="modal-booking-form" class="space-y-4" onsubmit="submitAppointment(event, 'modal')">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1">Guest Name *</label>
+                        <input type="text" id="modal-name" required placeholder="Enter your full name" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1">Mobile Number *</label>
+                        <input type="tel" id="modal-phone" required placeholder="+91 98490 XXXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1">Selected Ritual / Service *</label>
+                        <select id="modal-service" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor">
+                            <option value="Temple Town Executive Cut & Royal Beard Sculpt (₹499)">Temple Town Executive Cut &amp; Beard (₹499)</option>
+                            <option value="Layer & Feather Cut with Silk Blowout (₹899)">Layer &amp; Feather Cut with Blowout (₹899)</option>
+                            <option value="Junior Prince / Princess Gentle Haircut (₹299)">Junior Prince / Princess Haircut (₹299)</option>
+                            <option value="Weekend Family Grooming Combo (₹2,499)">Weekend Family Grooming Combo (₹2,499)</option>
+                            <option value="Kesar & Chandan Bridal Glow Facial (₹2,199)">Kesar &amp; Chandan Glow Facial (₹2,199)</option>
+                            <option value="Silk Keratin & Smoothening Therapy (₹3,999)">Silk Keratin &amp; Smoothening (₹3,999)</option>
+                            <option value="South Indian Muhurtham Bridal Makeup & Saree Draping (₹18,999)">Muhurtham Bridal Makeup &amp; Draping (₹18,999)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1">Preferred Date *</label>
+                            <input type="date" id="modal-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-espressoSoft mb-1">Time Slot *</label>
+                            <select id="modal-time" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-sindoor">
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="04:30 PM" selected>04:30 PM</option>
+                                <option value="06:30 PM">06:30 PM</option>
+                                <option value="08:00 PM">08:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full btn-gold-shimmer text-maroon font-bold py-3.5 rounded-xl shadow-lg border border-goldDark/30 transition-all cursor-pointer mt-2">
+                        Confirm Priority Booking
+                    </button>
+                </form>
+
+                <!-- Modal Confirmation -->
+                <div id="modal-confirmation" class="hidden text-center py-4 space-y-4">
+                    <div class="w-14 h-14 rounded-full bg-jade/15 border border-jade text-jade flex items-center justify-center mx-auto text-2xl animate-bounce">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl text-maroon font-bold">Namaskaram! Booking Confirmed</h4>
+                    <div id="modal-summary" class="bg-white p-4 rounded-2xl border border-gold/40 text-xs sm:text-sm text-espressoSoft leading-relaxed"></div>
+                    <button onclick="closeBookingModal()" class="px-6 py-2.5 rounded-full bg-maroon text-goldLight text-xs font-bold hover:bg-espresso transition-colors cursor-pointer">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: LENIS-STYLE INERTIA SMOOTH SCROLL ENGINE, THREE.JS 3D MANDALA STAGE & INDIAN MENU -->
+    <script>
+        // ==========================================
+        // 0. LENIS-STYLE BUTTERY INERTIA SMOOTH SCROLL ENGINE
+        // ==========================================
+        const smoothScrollState = {
+            currentY: window.scrollY || 0,
+            targetY: window.scrollY || 0,
+            velocity: 0,
+            ease: 0.088, // Silky momentum damping factor
+            isDesktopPointer: false,
+            isAnimatingAnchor: false
+        };
+
+        function initButterySmoothScroll() {
+            // Detect fine pointer (mouse/trackpad) so mobile touch keeps crisp native inertia
+            const finePointerQuery = window.matchMedia('(pointer: fine)');
+            smoothScrollState.isDesktopPointer = finePointerQuery.matches;
+            finePointerQuery.addEventListener('change', (e) => {
+                smoothScrollState.isDesktopPointer = e.matches;
+                smoothScrollState.targetY = window.scrollY;
+                smoothScrollState.currentY = window.scrollY;
+            });
+
+            function getMaxScroll() {
+                return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            }
+
+            // Intercept desktop wheel/trackpad events for silky lerp interpolation
+            window.addEventListener('wheel', (e) => {
+                // Skip if modal is open or user is scrolling inside a select/modal
+                const modal = document.getElementById('booking-modal');
+                if (modal && !modal.classList.contains('hidden')) return;
+                if (!smoothScrollState.isDesktopPointer) return;
+
+                e.preventDefault();
+                smoothScrollState.isAnimatingAnchor = false;
+
+                // Normalize delta across wheel modes (pixel, line, page)
+                let delta = e.deltaY;
+                if (e.deltaMode === 1) delta *= 32;
+                if (e.deltaMode === 2) delta *= window.innerHeight;
+
+                smoothScrollState.targetY = Math.max(
+                    0,
+                    Math.min(getMaxScroll(), smoothScrollState.targetY + delta)
+                );
+            }, { passive: false });
+
+            // Sync if user drags the native scrollbar or uses keyboard arrows/PageDown
+            window.addEventListener('scroll', () => {
+                if (!smoothScrollState.isDesktopPointer || (!smoothScrollState.isAnimatingAnchor && Math.abs(window.scrollY - smoothScrollState.currentY) > 45)) {
+                    smoothScrollState.targetY = window.scrollY;
+                    if (!smoothScrollState.isDesktopPointer) {
+                        smoothScrollState.currentY = window.scrollY;
+                    }
+                }
+            }, { passive: true });
+
+            // Smooth cubic-bezier anchor navigation for all internal #links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    const href = anchor.getAttribute('href');
+                    if (!href || href === '#') {
+                        e.preventDefault();
+                        smoothScrollToY(0);
+                        return;
+                    }
+                    const targetEl = document.querySelector(href);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const headerOffset = 84;
+                        const destY = Math.max(0, Math.min(getMaxScroll(), targetEl.getBoundingClientRect().top + window.scrollY - headerOffset));
+                        smoothScrollToY(destY);
+                    }
+                });
+            });
+
+            // Unified 60fps Master Scroll & Parallax Loop
+            const progressBar = document.getElementById('scroll-progress');
+            const heroBg = document.getElementById('hero-parallax-bg');
+            const bridalBg = document.getElementById('bridal-parallax-bg');
+            const marqueeTrack = document.getElementById('scrubbed-marquee-track');
+            const skewTargets = document.querySelectorAll('.velocity-skew-target');
+            let marqueeBaseOffset = 0;
+
+            function masterScrollFrame() {
+                const maxScroll = getMaxScroll();
+                smoothScrollState.targetY = Math.max(0, Math.min(maxScroll, smoothScrollState.targetY));
+
+                if (smoothScrollState.isDesktopPointer) {
+                    const diff = smoothScrollState.targetY - smoothScrollState.currentY;
+                    if (Math.abs(diff) > 0.08) {
+                        smoothScrollState.currentY += diff * smoothScrollState.ease;
+                        window.scrollTo(0, smoothScrollState.currentY);
+                    } else {
+                        smoothScrollState.currentY = smoothScrollState.targetY;
+                    }
+                    smoothScrollState.velocity = diff;
+                } else {
+                    const nextY = window.scrollY;
+                    smoothScrollState.velocity = (nextY - smoothScrollState.currentY) * 0.65;
+                    smoothScrollState.currentY = nextY;
+                    smoothScrollState.targetY = nextY;
+                }
+
+                // 1. Update Top Gold-Sindoor Scroll Progress Bar
+                if (progressBar && maxScroll > 0) {
+                    const pct = (smoothScrollState.currentY / maxScroll) * 100;
+                    progressBar.style.width = `${pct.toFixed(2)}%`;
+                }
+
+                // 2. Smooth Scroll-Linked Image Parallax
+                if (heroBg) {
+                    const heroShift = Math.min(smoothScrollState.currentY * 0.24, 220);
+                    heroBg.style.transform = `scale(1.12) translate3d(0, ${heroShift.toFixed(1)}px, 0)`;
+                }
+                if (bridalBg) {
+                    const rect = bridalBg.parentElement.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        const relShift = (rect.top / window.innerHeight) * -45;
+                        bridalBg.style.transform = `scale(1.14) translate3d(0, ${relShift.toFixed(1)}px, 0)`;
+                    }
+                }
+
+                // 3. Scrubbed + Velocity-Boosted Horizontal Marquee
+                if (marqueeTrack) {
+                    const halfWidth = marqueeTrack.scrollWidth / 2;
+                    if (halfWidth > 0) {
+                        marqueeBaseOffset -= 0.75; // Continuous gentle drift
+                        const velocityBoost = smoothScrollState.velocity * 0.14;
+                        const totalX = ((marqueeBaseOffset - smoothScrollState.currentY * 0.28 - velocityBoost) % halfWidth);
+                        marqueeTrack.style.transform = `translate3d(${totalX.toFixed(1)}px, 0, 0)`;
+                    }
+                }
+
+                // 4. Subtle Fluid Momentum Skew on Lookbook Masonry Cards
+                const clampedSkew = Math.max(-2.6, Math.min(2.6, smoothScrollState.velocity * 0.018));
+                skewTargets.forEach((el, idx) => {
+                    const dir = idx % 2 === 0 ? 1 : -1;
+                    el.style.transform = `translate3d(0, ${(clampedSkew * -3 * dir).toFixed(2)}px, 0) skewY(${(clampedSkew * 0.55).toFixed(2)}deg)`;
+                });
+
+                requestAnimationFrame(masterScrollFrame);
+            }
+
+            requestAnimationFrame(masterScrollFrame);
+        }
+
+        function smoothScrollToY(destinationY) {
+            if (smoothScrollState.isDesktopPointer) {
+                smoothScrollState.isAnimatingAnchor = true;
+                smoothScrollState.targetY = destinationY;
+            } else {
+                window.scrollTo({ top: destinationY, behavior: 'smooth' });
+            }
+        }
+
+        // ==========================================
+        // 2. CURATED MODERN INDIAN SERVICE MENU DATA & RENDERER
+        // ==========================================
+        const salonServices = [
+            {
+                id: 1,
+                category: 'men',
+                tag: 'Men’s Royal Grooming',
+                title: 'Temple Town Executive Cut & Royal Beard Sculpt',
+                duration: '45 Mins',
+                price: '₹499',
+                desc: 'Precision scissor & fade haircut, razor-sharp beard line-up, warm Mysore sandalwood towel compress, and invigorating scalp massage.',
+                img: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 2,
+                category: 'women',
+                tag: 'Women’s Hair Couture',
+                title: 'Layer & Feather Cut with Silk Blowout',
+                duration: '60 Mins',
+                price: '₹899',
+                desc: 'Face-framing layers or butterfly cut tailored to Indian hair density, paired with hibiscus conditioning wash and bouncy silk blowout.',
+                img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 3,
+                category: 'skin',
+                tag: 'Ayurveda Skin Ritual',
+                title: 'Kesar & Chandan Bridal Glow Facial',
+                duration: '75 Mins',
+                price: '₹2,199',
+                desc: 'Pure Kashmiri saffron, Mysore sandalwood paste, and rosewater lymphatic massage to brighten dull skin and impart a festive golden radiance.',
+                img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 4,
+                category: 'bridal',
+                tag: 'Muhurtham Bridal Studio',
+                title: 'South Indian Muhurtham Bridal Makeup & Saree Draping',
+                duration: '180 Mins',
+                price: '₹18,999',
+                desc: 'Sweat-proof HD airbrush bridal makeup, traditional jasmine poola jadai hairstyling, false lashes, and expert Kanjeevaram saree draping.',
+                img: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 5,
+                category: 'women',
+                tag: 'Hair Spa & Therapy',
+                title: 'Silk Keratin & Hibiscus Smoothening Therapy',
+                duration: '120 Mins',
+                price: '₹3,999',
+                desc: 'Formaldehyde-free keratin & botanical hibiscus infusion that tames humidity frizz for up to 4 months with mirror-like shine.',
+                img: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 6,
+                category: 'family',
+                tag: 'Kids & Family Care',
+                title: 'Junior Prince / Princess Gentle Haircut',
+                duration: '30 Mins',
+                price: '₹299',
+                desc: 'Patient, tear-free styling for kids in our comfortable Korlagunta family lounge with gentle organic shampoo finish.',
+                img: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 7,
+                category: 'family',
+                tag: 'Family Celebration',
+                title: 'Weekend Family Grooming Combo',
+                duration: '120 Mins',
+                price: '₹2,499',
+                desc: 'Complete family pampering: 2 Adult Haircuts, 1 Kid’s Cut, Haldi-Ubtan Detan Cleanup, and Signature Silk Blowout.',
+                img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 8,
+                category: 'skin',
+                tag: 'Botanical Detan',
+                title: 'Haldi-Ubtan Radiance Cleanup & Rose Spa',
+                duration: '50 Mins',
+                price: '₹1,199',
+                desc: 'Wild turmeric, chickpea flour, and almond milk exfoliation designed to reverse Tirupati sun tan and refresh tired skin.',
+                img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 9,
+                category: 'men',
+                tag: 'Ayurveda Head Therapy',
+                title: 'Shiro-Abhyanga Brahmi Oil Head & Neck Spa',
+                duration: '45 Mins',
+                price: '₹799',
+                desc: 'Warm Brahmi, Bhringraj, and virgin coconut oil marma-point massage followed by herbal steam to relieve stress and strengthen roots.',
+                img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        function renderServiceCards(filter = 'all') {
+            const grid = document.getElementById('service-cards-grid');
+            if (!grid) return;
+
+            const filtered = filter === 'all'
+                ? salonServices
+                : salonServices.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map((service, index) => `
+                <div class="tilt-3d-wrapper reveal-3d active" style="transition-delay: ${(index % 3) * 0.08}s">
+                    <div class="tilt-3d-card group bg-white rounded-3xl overflow-hidden border border-gold/35 shadow-sm hover:shadow-2xl flex flex-col justify-between h-full">
+                        <div class="tilt-glare"></div>
+                        <div>
+                            <div class="zoom-wrap relative aspect-[16/10] bg-sandal">
+                                <img
+                                    src="${service.img}"
+                                    alt="${service.title}"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/700x440/E6D6BC/2A0812?text=JD2MOS+Tirupati+Ritual';"
+                                    class="w-full h-full object-cover"
+                                >
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-maroon/90 backdrop-blur-md border border-gold/50 text-goldLight text-[10px] uppercase tracking-widest font-bold">
+                                    ${service.tag}
+                                </span>
+                                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-ivory/95 text-maroon text-xs font-bold shadow">
+                                    <i class="fa-regular fa-clock text-sindoor mr-1"></i>${service.duration}
+                                </span>
+                            </div>
+                            <div class="p-6 pb-3 tilt-pop-sm">
+                                <h3 class="font-serif text-2xl text-maroon font-bold leading-snug mb-2">${service.title}</h3>
+                                <p class="text-xs sm:text-sm text-espressoSoft leading-relaxed">${service.desc}</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-4 mt-2 border-t border-gold/20 flex items-center justify-between tilt-pop-sm">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-goldDark font-bold block">Ritual Fee</span>
+                                <span class="font-display text-2xl text-maroon font-bold">${service.price}</span>
+                            </div>
+                            <button onclick="openBookingModal('${service.title.replace(/'/g, "\\'")} (${service.price})')" class="px-5 py-2.5 rounded-full bg-maroon text-goldLight text-xs font-bold hover:bg-sindoor hover:text-ivory transition-colors shadow cursor-pointer">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            attach3DTiltListeners(grid);
+        }
+
+        // Category Filter Pill Click Handlers
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-maroon', 'text-goldLight', 'border-gold', 'shadow-md', 'font-bold');
+                    b.classList.add('bg-white', 'text-espressoSoft', 'border-gold/35', 'font-semibold');
+                });
+                btn.classList.add('active', 'bg-maroon', 'text-goldLight', 'border-gold', 'shadow-md', 'font-bold');
+                btn.classList.remove('bg-white', 'text-espressoSoft', 'border-gold/35', 'font-semibold');
+                renderServiceCards(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // ==========================================
+        // 3. TRUE CSS 3D PERSPECTIVE TILT & SPECULAR GLARE
+        // ==========================================
+        function attach3DTiltListeners(rootElement = document) {
+            const cards = rootElement.querySelectorAll('.tilt-3d-card');
+            cards.forEach(card => {
+                if (card.dataset.tiltBound === 'true') return;
+                card.dataset.tiltBound = 'true';
+
+                const glare = card.querySelector('.tilt-glare');
+
+                function handleTilt(clientX, clientY) {
+                    const rect = card.getBoundingClientRect();
+                    const x = clientX - rect.left;
+                    const y = clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -7;
+                    const rotateY = ((x - centerX) / centerX) * 7;
+
+                    card.classList.remove('resetting');
+                    card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+
+                    if (glare) {
+                        const pctX = (x / rect.width) * 100;
+                        const pctY = (y / rect.height) * 100;
+                        glare.style.background = `radial-gradient(circle at ${pctX}% ${pctY}%, rgba(255, 244, 214, 0.38) 0%, rgba(212, 175, 55, 0.16) 42%, transparent 72%)`;
+                    }
+                }
+
+                function resetTilt() {
+                    card.classList.add('resetting');
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                }
+
+                card.addEventListener('mousemove', (e) => handleTilt(e.clientX, e.clientY));
+                card.addEventListener('mouseleave', resetTilt);
+                card.addEventListener('touchmove', (e) => {
+                    if (e.touches && e.touches.length > 0) {
+                        handleTilt(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+                card.addEventListener('touchend', resetTilt);
+            });
+        }
+
+        // ==========================================
+        // 4. 3D DEPTH REVEAL OBSERVER
+        // ==========================================
+        const reveal3DObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    reveal3DObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+        // ==========================================
+        // 5. MOBILE MENU DRAWER & INSTANT BOOKING
+        // ==========================================
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+
+        if (mobileToggle && mobileDrawer) {
+            mobileToggle.addEventListener('click', () => {
+                mobileDrawer.classList.toggle('hidden');
+            });
+        }
+
+        function toggleMobileDrawer(show) {
+            if (!mobileDrawer) return;
+            if (show) mobileDrawer.classList.remove('hidden');
+            else mobileDrawer.classList.add('hidden');
+        }
+
+        const modal = document.getElementById('booking-modal');
+        const modalServiceSelect = document.getElementById('modal-service');
+
+        function openBookingModal(serviceLabel = '') {
+            if (!modal) return;
+            const modalForm = document.getElementById('modal-booking-form');
+            const modalConfirm = document.getElementById('modal-confirmation');
+            if (modalForm) modalForm.classList.remove('hidden');
+            if (modalConfirm) modalConfirm.classList.add('hidden');
+
+            if (serviceLabel && modalServiceSelect) {
+                let found = false;
+                for (let i = 0; i < modalServiceSelect.options.length; i++) {
+                    if (modalServiceSelect.options[i].value.includes(serviceLabel.split(' (')[0])) {
+                        modalServiceSelect.selectedIndex = i;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    const opt = new Option(serviceLabel, serviceLabel, true, true);
+                    modalServiceSelect.add(opt);
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeBookingModal();
+            });
+        }
+
+        // ==========================================
+        // 6. REAL-TIME THREE.JS 3D TEMPLE-GOLD MANDALA STAGE
+        // ==========================================
+        function initHero3DScene() {
+            const canvas = document.getElementById('hero-3d-canvas');
+            const heroSection = document.getElementById('hero-section');
+            if (!canvas || !heroSection || typeof THREE === 'undefined') return;
+
+            try {
+                const scene = new THREE.Scene();
+                const width = heroSection.clientWidth || window.innerWidth;
+                const height = heroSection.clientHeight || window.innerHeight;
+
+                const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+                camera.position.set(0, 0, 12);
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas: canvas,
+                    alpha: true,
+                    antialias: true,
+                    powerPreference: 'high-performance'
+                });
+                renderer.setSize(width, height);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+                // Warm Temple & Marigold Lighting
+                const ambientLight = new THREE.AmbientLight(0xfff5e4, 0.85);
+                scene.add(ambientLight);
+
+                const keyLight = new THREE.DirectionalLight(0xf3d878, 2.2);
+                keyLight.position.set(6, 8, 9);
+                scene.add(keyLight);
+
+                const sindoorRimLight = new THREE.PointLight(0xc84b31, 1.8, 25);
+                sindoorRimLight.position.set(-6, -3, 6);
+                scene.add(sindoorRimLight);
+
+                // PBR Materials
+                const antiqueGoldMaterial = new THREE.MeshStandardMaterial({
+                    color: 0xd4af37,
+                    metalness: 0.88,
+                    roughness: 0.22
+                });
+
+                const sandalPearlMaterial = new THREE.MeshStandardMaterial({
+                    color: 0xfbf6ee,
+                    metalness: 0.15,
+                    roughness: 0.25
+                });
+
+                const sindoorGemMaterial = new THREE.MeshStandardMaterial({
+                    color: 0xc84b31,
+                    metalness: 0.45,
+                    roughness: 0.2
+                });
+
+                // Main 3D Mandala Group
+                const mandalaGroup = new THREE.Group();
+                mandalaGroup.position.set(2.4, 0.2, -1.2);
+                scene.add(mandalaGroup);
+
+                const ringOuter = new THREE.Mesh(
+                    new THREE.TorusGeometry(3.2, 0.055, 24, 120),
+                    antiqueGoldMaterial
+                );
+                ringOuter.rotation.set(0.5, -0.35, 0);
+                mandalaGroup.add(ringOuter);
+
+                const ringMiddle = new THREE.Mesh(
+                    new THREE.TorusGeometry(2.35, 0.045, 24, 100),
+                    antiqueGoldMaterial
+                );
+                ringMiddle.rotation.set(-0.55, 0.2, 0.35);
+                mandalaGroup.add(ringMiddle);
+
+                // 12 Lotus-Petal Octahedron Gems
+                const petalRingGroup = new THREE.Group();
+                const petalCount = 12;
+                const petalRadius = 2.78;
+                const petalGeo = new THREE.OctahedronGeometry(0.18, 0);
+
+                for (let i = 0; i < petalCount; i++) {
+                    const angle = (i / petalCount) * Math.PI * 2;
+                    const petal = new THREE.Mesh(
+                        petalGeo,
+                        i % 2 === 0 ? antiqueGoldMaterial : sindoorGemMaterial
+                    );
+                    petal.position.set(
+                        Math.cos(angle) * petalRadius,
+                        Math.sin(angle) * petalRadius,
+                        0
+                    );
+                    petal.rotation.z = angle;
+                    petalRingGroup.add(petal);
+                }
+                mandalaGroup.add(petalRingGroup);
+
+                const ringAccentLeft = new THREE.Mesh(
+                    new THREE.TorusGeometry(1.85, 0.042, 20, 80),
+                    antiqueGoldMaterial
+                );
+                ringAccentLeft.position.set(-4.9, -1.8, -3.0);
+                ringAccentLeft.rotation.set(0.75, 0.3, 0.1);
+                mandalaGroup.add(ringAccentLeft);
+
+                // Floating Sandalwood, Pearl & Sindoor Spheres
+                const floatingOrbs = [];
+                const orbConfigs = [
+                    { r: 0.46, pos: [4.8, 2.3, 0.4], mat: antiqueGoldMaterial, speed: 1.1 },
+                    { r: 0.32, pos: [1.4, -2.2, 1.2], mat: sandalPearlMaterial, speed: 1.4 },
+                    { r: 0.52, pos: [-3.9, 2.5, -1.2], mat: antiqueGoldMaterial, speed: 0.9 },
+                    { r: 0.26, pos: [5.5, -1.5, 0.8], mat: sindoorGemMaterial, speed: 1.6 },
+                    { r: 0.24, pos: [-1.4, 3.0, 0.5], mat: sandalPearlMaterial, speed: 1.3 }
+                ];
+
+                orbConfigs.forEach(cfg => {
+                    const orb = new THREE.Mesh(new THREE.SphereGeometry(cfg.r, 32, 32), cfg.mat);
+                    orb.position.set(...cfg.pos);
+                    orb.userData = { baseY: cfg.pos[1], speed: cfg.speed };
+                    mandalaGroup.add(orb);
+                    floatingOrbs.push(orb);
+                });
+
+                // Warm Marigold & Temple Gold Dust Particles
+                const particleCount = 280;
+                const positions = new Float32Array(particleCount * 3);
+                for (let i = 0; i < particleCount * 3; i += 3) {
+                    positions[i] = (Math.random() - 0.5) * 24;
+                    positions[i + 1] = (Math.random() - 0.5) * 14;
+                    positions[i + 2] = (Math.random() - 0.5) * 12;
+                }
+                const particleGeometry = new THREE.BufferGeometry();
+                particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+                const particleMaterial = new THREE.PointsMaterial({
+                    color: 0xf3d878,
+                    size: 0.09,
+                    transparent: true,
+                    opacity: 0.88,
+                    blending: THREE.AdditiveBlending
+                });
+                const particlesMesh = new THREE.Points(particleGeometry, particleMaterial);
+                scene.add(particlesMesh);
+
+                // Mouse & Touch Interactivity
+                let pointerX = 0, pointerY = 0;
+                let targetX = 0, targetY = 0;
+
+                function updatePointer(clientX, clientY) {
+                    pointerX = (clientX / window.innerWidth) * 2 - 1;
+                    pointerY = -(clientY / window.innerHeight) * 2 + 1;
+                }
+
+                window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+                window.addEventListener('touchmove', (e) => {
+                    if (e.touches && e.touches.length > 0) {
+                        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+
+                // Responsive Resize Handler
+                window.addEventListener('resize', () => {
+                    if (!heroSection) return;
+                    const w = heroSection.clientWidth;
+                    const h = heroSection.clientHeight;
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                });
+
+                // Smooth 60fps Three.js Animation Loop Reactive to Lerped Scroll & Velocity
+                const clock = new THREE.Clock();
+                let accumulatedVelocitySpin = 0;
+
+                function animate3D() {
+                    requestAnimationFrame(animate3D);
+                    const elapsed = clock.getElapsedTime();
+
+                    targetX += (pointerX - targetX) * 0.05;
+                    targetY += (pointerY - targetY) * 0.05;
+
+                    accumulatedVelocitySpin += smoothScrollState.velocity * 0.00045;
+
+                    ringOuter.rotation.x = 0.5 + elapsed * 0.15 + accumulatedVelocitySpin * 0.6;
+                    ringOuter.rotation.y = -0.35 + elapsed * 0.2 + accumulatedVelocitySpin;
+
+                    ringMiddle.rotation.x = -0.55 - elapsed * 0.18 - accumulatedVelocitySpin * 0.8;
+                    ringMiddle.rotation.z = 0.35 + elapsed * 0.16;
+
+                    petalRingGroup.rotation.z = elapsed * 0.12 + accumulatedVelocitySpin * 1.3;
+                    ringAccentLeft.rotation.y = 0.3 + elapsed * 0.24 - accumulatedVelocitySpin * 0.7;
+
+                    floatingOrbs.forEach((orb, idx) => {
+                        orb.position.y = orb.userData.baseY + Math.sin(elapsed * orb.userData.speed + idx) * 0.28;
+                    });
+
+                    const scrollFactor = Math.min(smoothScrollState.currentY / window.innerHeight, 1.5);
+                    mandalaGroup.rotation.y = targetX * 0.35 + scrollFactor * 0.58;
+                    mandalaGroup.rotation.x = -targetY * 0.25 + scrollFactor * 0.32;
+                    mandalaGroup.position.y = scrollFactor * 1.55;
+
+                    particlesMesh.rotation.y = elapsed * 0.04 + targetX * 0.12 + accumulatedVelocitySpin * 0.25;
+                    particlesMesh.rotation.x = targetY * 0.08;
+
+                    renderer.render(scene, camera);
+                }
+
+                animate3D();
+            } catch (err) {
+                console.warn('3D WebGL context fallback active:', err);
+            }
+        }
+
+        function submitAppointment(event, type) {
+            event.preventDefault();
+            if (type === 'modal') {
+                const name = document.getElementById('modal-name').value;
+                const phone = document.getElementById('modal-phone').value;
+                const service = document.getElementById('modal-service').value;
+                const date = document.getElementById('modal-date').value;
+                const time = document.getElementById('modal-time').value;
+
+                document.getElementById('modal-summary').innerHTML = `
+                    Guest: <strong class="text-maroon">${name}</strong> (${phone})<br>
+                    Ritual: <strong class="text-sindoor">${service}</strong><br>
+                    Schedule: <strong class="text-maroon">${date} at ${time}</strong>
+                `;
+                document.getElementById('modal-booking-form').classList.add('hidden');
+                document.getElementById('modal-confirmation').classList.remove('hidden');
+            } else {
+                const name = document.getElementById('inline-name').value;
+                const phone = document.getElementById('inline-phone').value;
+                const service = document.getElementById('inline-service').value;
+                const date = document.getElementById('inline-date').value;
+                const time = document.getElementById('inline-time').value;
+
+                document.getElementById('inline-summary').innerHTML = `
+                    Guest: <strong class="text-maroon">${name}</strong> (${phone})<br>
+                    Ritual: <strong class="text-sindoor">${service}</strong><br>
+                    Schedule: <strong class="text-maroon">${date} at ${time}</strong>
+                `;
+                document.getElementById('inline-booking-form').classList.add('hidden');
+                document.getElementById('inline-confirmation').classList.remove('hidden');
+            }
+        }
+
+        function resetInlineBooking() {
+            document.getElementById('inline-booking-form').reset();
+            document.getElementById('inline-booking-form').classList.remove('hidden');
+            document.getElementById('inline-confirmation').classList.add('hidden');
+        }
+
+        // Initialize Everything on Window Load
+        window.onload = function () {
+            initButterySmoothScroll();
+            initHero3DScene();
+            renderServiceCards('all');
+            attach3DTiltListeners(document);
+
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateStr = tomorrow.toISOString().split('T')[0];
+            const inlineDateEl = document.getElementById('inline-date');
+            const modalDateEl = document.getElementById('modal-date');
+            if (inlineDateEl) inlineDateEl.value = dateStr;
+            if (modalDateEl) modalDateEl.value = dateStr;
+
+            document.querySelectorAll('.reveal-3d').forEach(el => reveal3DObserver.observe(el));
+        };
+    </script>
+</body>
+</html>
